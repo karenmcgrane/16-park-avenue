@@ -562,6 +562,7 @@ figcaption b{font-weight:400!important;color:var(--paper)}
   btn.forEach(function(b,i){if(b.className==='sect'){heads.push(b);b.kids=[];par[i]=b}else{var h=heads[heads.length-1];par[i]=h;h.kids.push(b);b.hidden=true}});
   heads.forEach(function(h){if(h.kids.length){h.classList.add('fold');h.setAttribute('aria-expanded','false')}});
   function openHead(h){heads.forEach(function(x){if(!x.kids.length)return;var y=x===h;x.setAttribute('aria-expanded',y);x.kids.forEach(function(k){k.hidden=!y})});mark()}
+  document.querySelector('.toc').addEventListener('click',function(e){var a=e.target.closest('a');if(a)heads.forEach(function(h){if(h.getAttribute('href')===a.getAttribute('href'))openHead(h)})});
   var now=0;function mark(){var t=btn[now].hidden?par[now]:btn[now];btn.forEach(function(b){b.classList.toggle('on',b===t)});return t}
   var root=document.documentElement,mb=$('menu');
   function shut(){root.classList.remove('rail-open');mb.setAttribute('aria-expanded','false')}
